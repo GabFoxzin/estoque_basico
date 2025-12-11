@@ -5,5 +5,8 @@ class Produto(models.Model):
     quantidade = models.IntegerField()
     preco = models.DecimalField(max_digits=8, decimal_places=2)
 
+    def total_estoque(self):
+        return self.quantidade * self.preco
+
     def __str__(self):
         return self.nome
